@@ -1,19 +1,20 @@
-# Template for abe238/homebrew-tap. `just release` fills in 0.1.1 and
-# 905e5ea27cb7ddbb7f78c8eb7f420f9619d4981b6909b365a4196d6b56099f8d and writes dist/marathon.rb; copy that to Formula/marathon.rb in
+# Template for abe238/homebrew-tap. `just release` fills in 0.1.2 and
+# 4fc728db376bebaf78df7ef9c4c099fffad608f8a472e6dbdf5cfc6de26fb7b0 and writes dist/marathon.rb; copy that to Formula/marathon.rb in
 # the tap. Install with: brew install abe238/tap/marathon
 class Marathon < Formula
   desc "Keeps your Mac awake while AI agents and local models work"
   homepage "https://marathon.abediaz.ai"
-  url "https://github.com/abe238/marathon/releases/download/v0.1.1/Marathon-macos-arm64.tar.gz"
-  version "0.1.1"
-  sha256 "905e5ea27cb7ddbb7f78c8eb7f420f9619d4981b6909b365a4196d6b56099f8d"
+  url "https://github.com/abe238/marathon/releases/download/v0.1.2/Marathon-macos-arm64.tar.gz"
+  version "0.1.2"
+  sha256 "4fc728db376bebaf78df7ef9c4c099fffad608f8a472e6dbdf5cfc6de26fb7b0"
   license "Apache-2.0"
 
   depends_on arch: :arm64
   depends_on macos: :sonoma
 
   def install
-    prefix.install "Marathon.app"
+    # The archive holds only Marathon.app, so Homebrew unpacks into it: install its Contents.
+    (prefix/"Marathon.app").install "Contents"
     bin.install_symlink prefix/"Marathon.app/Contents/Helpers/marathon"
   end
 
