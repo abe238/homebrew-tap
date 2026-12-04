@@ -1,8 +1,8 @@
 class Onionskin < Formula
   desc "Review and edit Office, HTML and Markdown files with a coding agent"
   homepage "https://onionskin.abediaz.ai"
-  url "https://registry.npmjs.org/onionskin-cli/-/onionskin-cli-1.0.4.tgz"
-  sha256 "47fe53306cae7b264c38302dcd3c9613b74d7b9619a1a9d3ba4bbf49a0443bfe"
+  url "https://registry.npmjs.org/onionskin-cli/-/onionskin-cli-1.0.5.tgz"
+  sha256 "12450efd77d9aa993bafce42f40392abc32360ebc05ab76ffed3852dc3a156a6"
   license "MIT"
 
   depends_on :macos
