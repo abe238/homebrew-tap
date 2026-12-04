@@ -10,7 +10,11 @@ Homebrew formulae for tools by abe238.
 | [nhc-pp-cli](https://github.com/abe238/nhc-pp-cli) | `brew install abe238/tap/nhc-pp-cli` | National Hurricane Center storms, advisories and outlooks, for agents (unofficial) |
 | [shelters-pp-cli](https://github.com/abe238/shelters-pp-cli) | `brew install abe238/tap/shelters-pp-cli` | Open FEMA and Red Cross emergency shelters, for agents (unofficial) |
 
-Update any of them with `brew upgrade <name>`. Remove one with `brew uninstall <name>`.
+Update any of them with `brew upgrade abe238/tap/<name>`. Remove one with `brew uninstall abe238/tap/<name>`.
+Use the full name: some short names (like `marathon`) are also taken by other apps in Homebrew.
+
+Homebrew 6 and later ask you to OK each outside tap once. Installing with the full name, as above, does that
+for the tool you install. If Homebrew still says `abe238/tap` isn't trusted, run `brew trust abe238/tap` once.
 
 ## After installing
 
