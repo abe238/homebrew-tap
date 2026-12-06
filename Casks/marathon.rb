@@ -1,11 +1,11 @@
 # Template for abe238/homebrew-tap, Casks/marathon.rb. The release workflow (or `just release`)
-# fills in 0.1.5 and 39faf78357de361a5a83b956ad00dfb37e3c59d82b37774483fee9abb5d5705f. Install with: brew install abe238/tap/marathon
+# fills in 0.1.6 and eebb64c07c5be2feddb044d546fe8c670ff66c00527139ffd2cc6e4ae00de1d8. Install with: brew install abe238/tap/marathon
 # A cask, not a formula: it needs no Command Line Tools and puts the app in
 # Applications. Marathon is not notarized, so the cask clears quarantine to
 # spare people the "could not verify" pop-up, as the curl installer does.
 cask "marathon" do
-  version "0.1.5"
-  sha256 "39faf78357de361a5a83b956ad00dfb37e3c59d82b37774483fee9abb5d5705f"
+  version "0.1.6"
+  sha256 "eebb64c07c5be2feddb044d546fe8c670ff66c00527139ffd2cc6e4ae00de1d8"
 
   url "https://github.com/abe238/marathon/releases/download/v#{version}/Marathon-macos-arm64.tar.gz"
   name "Marathon"
