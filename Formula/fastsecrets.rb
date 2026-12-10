@@ -3,46 +3,48 @@
 # version and the four sha256 placeholders from the release's SHA256SUMS and publishes
 # the result. Install: brew install abe238/tap/fastsecrets
 class Fastsecrets < Formula
-  desc "Encrypted secrets for people and AI agents, with a millisecond read path"
+  desc "Post-quantum encrypted secrets for people and AI agents"
   homepage "https://github.com/abe238/fastsecrets"
-  version "0.5.0"
+  version "1.0.0"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
       url "https://github.com/abe238/fastsecrets/releases/download/v#{version}/fastsecrets-aarch64-apple-darwin.tar.gz"
-      sha256 "088e4a9038c54d50644ecf4e4f6b98cc72a47f2d0d4c21adbee460aee49b9d89"
+      sha256 "c98a80c5b559e795fb07f074df3c32fa3a4ac75062fe486cf575b92bb1ae24a9"
     end
     on_intel do
       url "https://github.com/abe238/fastsecrets/releases/download/v#{version}/fastsecrets-x86_64-apple-darwin.tar.gz"
-      sha256 "0f0c9e749665efbeafab09f6f5a4afa8e9740440bedd069198306b569e10dea9"
+      sha256 "32721155c378d9c129d85b07933275908dbf1b7134993192fe9475575641e317"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/abe238/fastsecrets/releases/download/v#{version}/fastsecrets-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "e3eee1884f0218ec7224b0ccde168c6fde1819321337c04483ae30bbd44f1f90"
+      sha256 "c2b8a0a6a47c11a361073a36593703a161c00326ed6171109edc612743be92b9"
     end
     on_intel do
       url "https://github.com/abe238/fastsecrets/releases/download/v#{version}/fastsecrets-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "167a321871b7f51a186fd4b6472a5a1200933716c3597dd952f0ee0c678179e8"
+      sha256 "563cff7cfdec3c4bebb9ae6119c182cf44bc3c3bb1a3848e34c7cdeb01d5052a"
     end
   end
 
-  depends_on "age"
-
   def install
-    # The binary finds its helper scripts at <its own folder>/../libexec/fastsecrets.
+    # The binary finds its helper scripts at <its own folder>/../libexec/fastsecrets/<version>;
+    # the tarball holds one folder named for the version.
     bin.install "bin/fastsecrets"
     (libexec/"fastsecrets").install Dir["libexec/fastsecrets/*"]
+    # The hourly job of 0.6.0 runs <opt>/libexec/fastsecrets/fastsecrets-sync, a path this
+    # layout no longer has: a stand-in there hands the hour to `fastsecrets sync run` until
+    # `fastsecrets sync install` replaces the job.
+    cp libexec/"fastsecrets/#{version}/_fastsecrets-old-job", libexec/"fastsecrets/fastsecrets-sync"
+    chmod 0755, libexec/"fastsecrets/fastsecrets-sync"
   end
 
   def caveats
     <<~EOS
       Start with: fastsecrets init
-      On a Mac, for a key kept in the Secure Enclave: brew install age-plugin-se
-      (before the first init).
     EOS
   end
 
