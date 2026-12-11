@@ -5,28 +5,28 @@
 class Fastsecrets < Formula
   desc "Post-quantum encrypted secrets for people and AI agents"
   homepage "https://github.com/abe238/fastsecrets"
-  version "1.0.0"
+  version "1.0.1"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
       url "https://github.com/abe238/fastsecrets/releases/download/v#{version}/fastsecrets-aarch64-apple-darwin.tar.gz"
-      sha256 "c98a80c5b559e795fb07f074df3c32fa3a4ac75062fe486cf575b92bb1ae24a9"
+      sha256 "7d84e8acb9243f499a043ee32069ee0f1e3010cfa2e2347e836f102f7992f049"
     end
     on_intel do
       url "https://github.com/abe238/fastsecrets/releases/download/v#{version}/fastsecrets-x86_64-apple-darwin.tar.gz"
-      sha256 "32721155c378d9c129d85b07933275908dbf1b7134993192fe9475575641e317"
+      sha256 "b909b632ac6afb5c52c363dae66c39a49c100f388519851d72094170cc518229"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/abe238/fastsecrets/releases/download/v#{version}/fastsecrets-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "c2b8a0a6a47c11a361073a36593703a161c00326ed6171109edc612743be92b9"
+      sha256 "031e225bff0dc341d98d368b678c66fb756231d6d012d1b75e9a8be78f88c2a9"
     end
     on_intel do
       url "https://github.com/abe238/fastsecrets/releases/download/v#{version}/fastsecrets-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "563cff7cfdec3c4bebb9ae6119c182cf44bc3c3bb1a3848e34c7cdeb01d5052a"
+      sha256 "107872517d37953aca4c813e0f4163d7253350579985b27cfc309ee77f7c0259"
     end
   end
 
